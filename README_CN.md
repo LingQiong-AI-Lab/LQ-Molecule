@@ -3,7 +3,7 @@
 本仓库为 **LQ-Molecule**（*LQ-Molecule: Modeling all-atom biomolecular dynamics*，Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉ · **LingQiong AI Lab**）的官方推理代码库。模型权重（纯 `SafeTensors` 格式，`6,228` 个张量，独立的 CCD 词典含经校验的 pickle 文件）托管于 Hugging Face Hub（[`LingQiong-Lab/LQ-molecule`](https://huggingface.co/LingQiong-Lab/LQ-molecule)）。
 
 <p align="center">
-  <img src="assets/overview.png" width="920" alt="LQ-Molecule 架构与时序推理概览">
+  <a href="assets/ensemble-fidelity-throughput.png"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="上图比较五个匹配测试集（262 个体系）的构象系综保真度，下图比较单张 NVIDIA GPU 上的吞吐量与保真度。"></a>
 </p>
 
 ## 推理与论文评测

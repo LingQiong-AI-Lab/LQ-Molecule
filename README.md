@@ -16,7 +16,7 @@ LingQiong AI Lab · † Equal contribution · ✉ [Correspondence](mailto:jason.
 [Paper](#citation) · [Model weights](https://huggingface.co/LingQiong-Lab/LQ-molecule) · [Quickstart](#quickstart) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
 
 <p align="center">
-  <img src="assets/overview.png" width="920" alt="Inputs, multiscale memory and the three temporal inference modes of LQ-Molecule">
+  <a href="assets/ensemble-fidelity-throughput.png"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="Ensemble fidelity across five matched test sets (262 systems) and throughput versus fidelity on a single NVIDIA GPU."></a>
 </p>
 
 <details>
