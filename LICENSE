@@ -1,0 +1,93 @@
+LQ-molecule Non-Commercial Academic Research License
+Version 1.0 (December 2026)
+
+Copyright (c) 2026 LingQiong AI Lab. All rights reserved.
+
+This LQ-molecule Non-Commercial Academic Research License ("License") governs access to
+and use of both the LQ-molecule software source code ("Software") and the LQ-molecule model
+architecture, pretrained weights, parameters, configurations, topology assets,
+and generated outputs ("Model Materials"), collectively referred to as the
+"LQ-molecule Materials", made available by LingQiong AI Lab on GitHub, Hugging Face Hub,
+and academic archives.
+
+By downloading, accessing, installing, copying, or using any part of the LQ-molecule
+Materials, You agree to be bound by the terms of this License.
+
+1. Definitions
+   - "Licensor" means LingQiong AI Lab and its affiliated authors and contributors.
+   - "LQ-molecule Materials" means the Software, Model Materials, documentation,
+     example inputs, and any Non-Commercial Derivatives provided by Licensor.
+   - "Non-Commercial Academic Research" means non-commercial scientific research,
+     academic benchmarking, teaching, or peer-reviewed scholarly publication
+     conducted at an accredited degree-granting university, non-profit research
+     institute, academic medical center, or government research laboratory, where
+     the activity is not primarily funded by a commercial entity retaining
+     proprietary or commercial rights to the results.
+   - "Commercial Use" means any use designed, intended, or directed toward
+     commercial advantage, monetary compensation, or internal corporate business
+     operations, including without limitation: commercial drug discovery,
+     biologics, nucleic-acid, or small-molecule optimization, contract research
+     organization (CRO) services, paid consulting, commercial cloud/API/SaaS
+     hosting, or product development by or on behalf of a for-profit entity.
+
+2. Grant of Non-Commercial Academic Research License
+   Subject to Your strict compliance with the terms and conditions of this
+   License, Licensor hereby grants You a worldwide, royalty-free, non-exclusive,
+   non-transferable, non-sublicensable, revocable license to download, install,
+   reproduce, modify, and execute the LQ-molecule Materials solely for Non-Commercial
+   Academic Research.
+
+3. Restrictions
+   You shall NOT, directly or indirectly:
+   (a) Use the LQ-molecule Materials or any outputs generated thereby for any
+       Commercial Use without a separate prior written commercial license from
+       LingQiong AI Lab;
+   (b) Offer the LQ-molecule Materials as a hosted service, API, web platform, or
+       paid or commercial software distribution to third parties;
+   (c) Use the LQ-molecule Materials, intermediate representations, or generated
+       trajectories/ensembles to train, fine-tune, distill, calibrate, or
+       benchmark any machine learning model intended for Commercial Use;
+   (d) Attempt to reverse-engineer, reconstruct, or extract unpublished training
+       pipelines, proprietary training code, or unpublished training datasets
+       from the Model Materials;
+   (e) Remove, alter, or obscure any copyright, attribution, or license notices
+       contained in the LQ-molecule Materials;
+   (f) Use the LQ-molecule Materials in any clinical, diagnostic, or therapeutic
+       decision-making in humans, or in violation of applicable biosecurity,
+       export control, or chemical/biological safety laws.
+
+4. Academic Redistribution and Attribution
+   You may redistribute the LQ-molecule Materials or modifications thereof solely to
+   other eligible recipients for Non-Commercial Academic Research, provided that:
+   (a) Every redistributed copy includes a complete, unmodified copy of this
+       LICENSE file and the accompanying NOTICE file;
+   (b) Any modified files carry prominent notices stating that You changed the
+       files;
+   (c) Any derivative software or model weights remain governed by non-commercial
+       academic terms no less restrictive than this License; and
+   (d) Any academic publication, preprint, presentation, or benchmark reporting
+       results obtained using the LQ-molecule Materials cites the accompanying
+       LingQiong AI Lab publication.
+
+5. Third-Party Open-Source Components
+   Certain backbone, equivariant graph, and force-field interface modules bundled
+   within the Software derive from third-party open-source projects as detailed
+   in the NOTICE file. Those upstream components remain subject to their
+   respective original licenses (including Apache-2.0, MIT, CC-BY-NC-4.0, and
+   OpenMM licenses). Nothing in this License limits rights granted directly by
+   third-party copyright holders under the applicable upstream terms.
+
+6. Disclaimer of Warranty and Limitation of Liability
+   THE LQ-MOLECULE MATERIALS ARE PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTY
+   OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF
+   MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, SAFETY, OR
+   NON-INFRINGEMENT. IN NO EVENT SHALL LINGQIONG AI LAB OR ITS AUTHORS BE LIABLE
+   FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
+   TORT, OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE LQ-MOLECULE
+   MATERIALS OR THE USE OR OTHER DEALINGS IN THE LQ-MOLECULE MATERIALS.
+
+7. Termination and Commercial Licensing
+   This License terminates automatically upon any breach of its terms.
+   For commercial licensing, industrial partnerships, or permissions beyond the
+   scope of Non-Commercial Academic Research, please contact LingQiong AI Lab via
+   our official GitHub / Hugging Face organization page.

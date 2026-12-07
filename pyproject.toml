@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "lq-molecule"
+version = "1.0.0"
+description = "LQ-molecule: Unified all-atom biomolecular dynamics, state bridging, and force-field guided inference"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { file = "LICENSE" }
+authors = [{ name = "LingQiong AI Lab" }]
+dependencies = [
+    "numpy>=1.26.0",
+    "scipy>=1.12.0",
+    "torch>=2.4.0",
+    "einops>=0.7.0",
+    "opt-einsum>=3.3.0",
+    "ml-collections>=0.1.1",
+    "biotite>=0.40.0",
+    "rdkit",
+    "tqdm",
+]
+
+[project.optional-dependencies]
+hub = ["huggingface-hub>=0.23.0", "safetensors>=0.4.2"]
+physics = ["numba"]
+
+[project.scripts]
+lq-molecule-predict = "lq_molecule.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"lq_molecule.assets" = ["*.json"]
+
+[tool.setuptools]
+license-files = ["LICENSE", "NOTICE"]

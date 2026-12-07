@@ -1,0 +1,38 @@
+cff-version: 1.2.0
+message: "If you use LQ-Molecule in your academic research, please cite our accompanying manuscript."
+title: "LQ-Molecule: Modeling all-atom biomolecular dynamics"
+version: 1.0.0
+date-released: "2026-12-07"
+authors:
+  - family-names: "Wang"
+    given-names: "Yi"
+    affiliation: "LingQiong AI Lab"
+  - family-names: "Zeng"
+    given-names: "Xincheng"
+    affiliation: "LingQiong AI Lab"
+  - family-names: "Yuan"
+    given-names: "Sihao"
+    affiliation: "LingQiong AI Lab"
+  - family-names: "Li"
+    given-names: "Shimian"
+    affiliation: "LingQiong AI Lab"
+  - family-names: "Zhao"
+    given-names: "Tianyu"
+    affiliation: "LingQiong AI Lab"
+  - family-names: "Han"
+    given-names: "Yilin"
+    affiliation: "LingQiong AI Lab"
+  - family-names: "Ren"
+    given-names: "Zhixiang"
+    email: "jason.zhixiang.ren@outlook.com"
+    affiliation: "LingQiong AI Lab"
+repository-code: "https://github.com/LingQiong-AI-Lab/LQ-Molecule"
+url: "https://huggingface.co/LingQiong-Lab/LQ-molecule"
+license: "LicenseRef-LQ-molecule-Academic-NonCommercial-1.0"
+keywords:
+  - molecular-dynamics
+  - protein-ligand-dynamics
+  - rna-dynamics
+  - state-bridging
+  - diffusion-models
+  - all-atom-simulation

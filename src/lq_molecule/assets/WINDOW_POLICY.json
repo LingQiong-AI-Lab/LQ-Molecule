@@ -1,0 +1,30 @@
+{
+  "version": "1.0.0",
+  "profiles": [
+    [
+      20
+    ],
+    [
+      17,
+      18,
+      19,
+      20
+    ],
+    [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ]
+  ],
+  "window_timeout_s": 1800,
+  "case_timeout_s": 3600,
+  "repair_timeout_s": 600,
+  "max_window_attempts": 3,
+  "fallback": "hold_last_valid",
+  "kinetics_require_contiguous_valid_segment": true
+}

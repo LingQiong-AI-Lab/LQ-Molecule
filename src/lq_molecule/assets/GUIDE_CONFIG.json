@@ -1,0 +1,16 @@
+{
+  "steps": [
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20
+  ],
+  "max_sigma": 40.0,
+  "clean_step_budget_A": 0.2,
+  "total_path_budget_A": 1.5,
+  "iterations": 24
+}
