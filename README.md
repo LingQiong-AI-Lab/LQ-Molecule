@@ -33,17 +33,17 @@ The five matched test sets comprise 86 mdCATH proteins, 82 ATLAS proteins, 32 MI
 | Measure | Systems | LQ-Molecule | Reference or comparator |
 | --- | ---: | ---: | --- |
 | Outputs with a local geometry alert (Fig. 2b) | 262 | **5.32%** | 3.67% in reference MD |
-| Mean multi-lag mean-square displacement (MSD) error (Fig. 3a) | 262 | **0.495** | 35.89 for BioEmu2 propagation |
+| Median ligand heavy-atom RMWD on PDBbind (Fig. 2e) | 32 | **2.15 Å** | 2.23 Å for BioEmu2 propagation |
 | Mean autocorrelation (ACF) area error across the first three reference principal components (Fig. 3b) | 262 | **0.2392** | 0.2519 for BioEmu2 propagation |
 
 For local geometry, each cohort contributed equally after averaging the fraction of flagged outputs across its systems. Of the eight methods with full coverage, LQ-Molecule came closest to reference MD.
 
-For MSD and ACF, each system contributed equally. On MISATO, the 80 ps interval falls below the 1–1,000 ns range recommended for BioEmu2 propagation. Three complexes (4RLT, 6S88 and 1D1P) accounted for 99.19% of its summed MSD error on MISATO and raised its 32-complex mean to 289. The median MSD errors on those 32 complexes were 0.551 for LQ-Molecule and 0.644 for BioEmu2 propagation.
+Ligand root-mean-Wasserstein distance (RMWD) compares predicted and reference MD distributions of ligand heavy-atom coordinates after alignment of the full complex. Lower values indicate closer agreement. The ACF error is averaged equally across systems.
 
 <details>
-<summary>Compare MSD and ACF errors across all evaluated methods (Fig. 3a,b)</summary>
+<summary>Compare ligand ensembles across methods on MISATO and PDBbind (Fig. 2d,e)</summary>
 
-![Mean MSD and ACF errors across five matched test sets, with the number of systems evaluated for each method.](assets/fig3ab.png)
+![Ligand distribution distances and binding-state occupancy errors on 32 MISATO and 32 PDBbind complexes.](assets/ligand-ensembles.png)
 
 </details>
 

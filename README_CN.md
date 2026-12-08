@@ -13,17 +13,17 @@
 | 指标 | 系统数 | LQ-Molecule | 参考或对照 |
 | --- | ---: | ---: | --- |
 | 触发至少一项局部几何告警的输出比例（图 2b） | 262 | **5.32%** | 参考 MD 为 3.67% |
-| 多滞后均方位移（MSD）误差的均值（图 3a） | 262 | **0.495** | BioEmu2 propagation 为 35.89 |
+| PDBbind 配体重原子 RMWD 中位数（图 2e） | 32 | **2.15 Å** | BioEmu2 propagation 为 2.23 Å |
 | 前三个参考主成分的自相关函数（ACF）面积误差均值（图 3b） | 262 | **0.2392** | BioEmu2 propagation 为 0.2519 |
 
 局部几何告警率先在各测试集内按系统平均，再对五个测试集等权平均。在覆盖全部系统的八种预测方法中，LQ-Molecule 的告警率最接近参考 MD。
 
-MSD 和 ACF 的总体均值均按系统等权计算。MISATO 的帧间隔为 80 ps，低于 BioEmu2 propagation 推荐的 1–1,000 ns。4RLT、6S88 和 1D1P 三个复合物贡献了该方法在 MISATO 上 MSD 误差总和的 99.19%，使该组 32 个复合物的均值升至 289。同组 MSD 误差中位数分别为 0.551（LQ-Molecule）和 0.644（BioEmu2 propagation）。
+将整个复合物对齐后，用 RMWD 衡量预测轨迹与参考 MD 的配体重原子坐标分布差异，数值越小表示两者越接近。ACF 误差按系统等权平均。
 
 <details>
-<summary>查看各方法的 MSD 和 ACF 误差（图 3a,b）</summary>
+<summary>查看各方法在 MISATO 和 PDBbind 上的配体系综评测结果（图 2d,e）</summary>
 
-![五个匹配测试集上的平均 MSD 与 ACF 误差，按方法标出实际覆盖的系统数。](assets/fig3ab.png)
+![MISATO 和 PDBbind 各 32 个复合物的配体构象分布距离和结合状态占比误差。](assets/ligand-ensembles.png)
 
 </details>
 
