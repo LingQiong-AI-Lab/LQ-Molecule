@@ -1,5 +1,6 @@
 # LQ-Molecule
 
+[![arXiv:2612.11317](https://img.shields.io/badge/arXiv-2612.11317-b31b1b.svg)](https://arxiv.org/abs/2612.11317)
 [![Organization](https://img.shields.io/badge/Organization-LingQiong%20AI%20Lab-0A66C2.svg)](https://github.com/LingQiong-AI-Lab)
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-LingQiongAILab%2FLQ--Molecule-ffcc00.svg)](https://huggingface.co/LingQiongAILab/LQ-Molecule)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
@@ -13,7 +14,7 @@ Predict how a biomolecule moves from a starting structure, reconstruct an earlie
 Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉  
 LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China · † Equal contribution · ✉ [Correspondence](mailto:jason.zhixiang.ren@outlook.com)
 
-[Benchmarks](#benchmark-results) · [Citation](#citation) · [Model weights](https://huggingface.co/LingQiongAILab/LQ-Molecule) · [Quickstart](#quickstart) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
+[Paper PDF](https://arxiv.org/pdf/2612.11317) · [Benchmarks](#benchmark-results) · [Citation](#citation) · [Model weights](https://huggingface.co/LingQiongAILab/LQ-Molecule) · [Quickstart](#quickstart) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
 
 <p align="center">
   <a href="assets/ensemble-fidelity-throughput.pdf"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="Ensemble fidelity across five matched test sets (262 systems) and throughput versus fidelity on a single NVIDIA GPU."></a>
@@ -236,7 +237,11 @@ LQ-Molecule/
   author = {Wang, Yi and Zeng, Xincheng and Yuan, Sihao and Li, Shimian and Zhao, Tianyu and Han, Yilin and Ren, Zhixiang},
   title  = {{LQ-Molecule}: Modeling all-atom biomolecular dynamics},
   year   = {2026},
-  note   = {Manuscript}
+  eprint = {2612.11317},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.BM},
+  doi    = {10.48550/arXiv.2612.11317},
+  url    = {https://arxiv.org/abs/2612.11317}
 }
 ```
 

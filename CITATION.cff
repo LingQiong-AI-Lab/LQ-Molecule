@@ -38,3 +38,34 @@ keywords:
   - state-bridging
   - diffusion-models
   - all-atom-simulation
+preferred-citation:
+  type: unpublished
+  title: 'LQ-Molecule: Modeling all-atom biomolecular dynamics'
+  authors:
+  - family-names: Wang
+    given-names: Yi
+    affiliation: LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China
+  - family-names: Zeng
+    given-names: Xincheng
+    affiliation: LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China
+  - family-names: Yuan
+    given-names: Sihao
+    affiliation: LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China
+  - family-names: Li
+    given-names: Shimian
+    affiliation: LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China
+  - family-names: Zhao
+    given-names: Tianyu
+    orcid: https://orcid.org/0000-0003-3121-6042
+    affiliation: LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China
+  - family-names: Han
+    given-names: Yilin
+    affiliation: LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China
+  - family-names: Ren
+    given-names: Zhixiang
+    orcid: https://orcid.org/0000-0002-4104-3790
+    email: jason.zhixiang.ren@outlook.com
+    affiliation: LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China
+  year: 2026
+  doi: 10.48550/arXiv.2612.11317
+  url: https://arxiv.org/abs/2612.11317

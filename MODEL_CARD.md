@@ -8,6 +8,8 @@ LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China · † Equal 
 
 [![Graphical abstract showing ensemble fidelity across five matched benchmarks and throughput on one NVIDIA GPU.](assets/ensemble-fidelity-throughput.png)](assets/ensemble-fidelity-throughput.pdf)
 
+[Paper on arXiv](https://arxiv.org/abs/2612.11317) · [PDF](https://arxiv.org/pdf/2612.11317)
+
 ## Abstract
 
 Advances in biomolecular structure prediction have transformed structural biology, yet understanding the finite-temperature dynamics underlying molecular recognition, conformational transitions and biological function remains a central challenge. Here we introduce **LQ-Molecule**, a non-Markovian generative model of all-atom dynamics for proteins, non-covalent protein–ligand complexes and nucleic acids. Inspired by the history dependence arising from integrating out solvent degrees of freedom, LQ-Molecule incorporates a multiscale memory mechanism into a dual-track spatiotemporal diffusion architecture. Trained on explicit-solvent solute trajectories, LQ-Molecule generates multi-hundred-nanosecond trajectories from a single structure—without external equilibration or user-supplied multiple sequence alignments—or from multi-lag conformations. **Across five matched benchmarks (262 systems), LQ-Molecule achieves state-of-the-art overall performance in conformational distributions, temporal correlations and local geometry relative to leading trajectory, sampling and structure-prediction models.** In a single-GPU benchmark spanning 22 models, LQ-Molecule achieves **over 100-fold acceleration** relative to explicit-solvent enhanced sampling. Generated ensembles also improve agreement with experimental observables over static structures. Beyond forward simulation, unified temporal conditioning enables collective-variable-free transition-pathway generation, sparse trajectory reconstruction and velocity-free retrodiction. Applications to cryptic pockets, transient intermediates, binding kinetics and mutation-dependent functional responses connect biomolecular dynamics with biological function.
@@ -124,6 +126,10 @@ The companion code is licensed separately. Third-party materials, including the 
   author = {Wang, Yi and Zeng, Xincheng and Yuan, Sihao and Li, Shimian and Zhao, Tianyu and Han, Yilin and Ren, Zhixiang},
   title  = {{LQ-Molecule}: Modeling all-atom biomolecular dynamics},
   year   = {2026},
-  note   = {Manuscript}
+  eprint = {2612.11317},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.BM},
+  doi    = {10.48550/arXiv.2612.11317},
+  url    = {https://arxiv.org/abs/2612.11317}
 }
 ```

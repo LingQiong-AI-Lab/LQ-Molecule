@@ -1,5 +1,7 @@
 # LQ-Molecule 1.0.0 中文快速使用指南
 
+[![arXiv:2612.11317](https://img.shields.io/badge/arXiv-2612.11317-b31b1b.svg)](https://arxiv.org/abs/2612.11317) · [论文 PDF](https://arxiv.org/pdf/2612.11317)
+
 本仓库为 **LQ-Molecule**（*LQ-Molecule: Modeling all-atom biomolecular dynamics*，Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉ · **LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China**）的官方推理代码库。模型权重（纯 `SafeTensors` 格式，`6,228` 个张量，独立的 CCD 词典含经校验的 pickle 文件）托管于 Hugging Face Hub（[`LingQiongAILab/LQ-Molecule`](https://huggingface.co/LingQiongAILab/LQ-Molecule)）。
 
 <p align="center">
@@ -164,6 +166,10 @@ for seg in traj["dynamics_segments"]:                         # 动力学自相�
   author = {Wang, Yi and Zeng, Xincheng and Yuan, Sihao and Li, Shimian and Zhao, Tianyu and Han, Yilin and Ren, Zhixiang},
   title  = {{LQ-Molecule}: Modeling all-atom biomolecular dynamics},
   year   = {2026},
-  note   = {Manuscript}
+  eprint = {2612.11317},
+  archivePrefix = {arXiv},
+  primaryClass = {q-bio.BM},
+  doi    = {10.48550/arXiv.2612.11317},
+  url    = {https://arxiv.org/abs/2612.11317}
 }
 ```
