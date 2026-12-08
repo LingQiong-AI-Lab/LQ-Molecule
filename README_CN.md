@@ -1,10 +1,33 @@
-# LQ-molecule 1.0.0 中文快速使用指南
+# LQ-Molecule 1.0.0 中文快速使用指南
 
 本仓库为 **LQ-Molecule**（*LQ-Molecule: Modeling all-atom biomolecular dynamics*，Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉ · **LingQiong AI Lab**）的官方推理代码库。模型权重（纯 `SafeTensors` 格式，`6,228` 个张量，独立的 CCD 词典含经校验的 pickle 文件）托管于 Hugging Face Hub（[`LingQiong-Lab/LQ-molecule`](https://huggingface.co/LingQiong-Lab/LQ-molecule)）。
 
 <p align="center">
   <a href="assets/ensemble-fidelity-throughput.png"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="上图比较五个匹配测试集（262 个体系）的构象系综保真度，下图比较单张 NVIDIA GPU 上的吞吐量与保真度。"></a>
 </p>
+
+## 论文评测结果
+
+五个匹配测试集共 262 个系统，包括 mdCATH 的 86 个蛋白、ATLAS 的 82 个蛋白、MISATO 和 PDBbind 各 32 个复合物，以及 RNADynBench 的 30 个结构化 RNA。PDBbind 的参考 MD 由本研究生成。LQ-Molecule 在表 1 的十项系综指标上均取得最佳点估计。在两个单体蛋白测试集上，LQ-Molecule 与 BioKinema 的柔性排名相关系数之差的配对 bootstrap 95% 区间均包含零。
+
+| 指标 | 系统数 | LQ-Molecule | 参考或对照 |
+| --- | ---: | ---: | --- |
+| 触发至少一项局部几何告警的输出比例（图 2b） | 262 | **5.32%** | 参考 MD 为 3.67% |
+| 多滞后均方位移（MSD）误差的均值（图 3a） | 262 | **0.495** | BioEmu2 propagation 为 35.89 |
+| 前三个参考主成分的自相关函数（ACF）面积误差均值（图 3b） | 262 | **0.2392** | BioEmu2 propagation 为 0.2519 |
+
+局部几何告警率先在各测试集内按系统平均，再对五个测试集等权平均。在覆盖全部系统的八种预测方法中，LQ-Molecule 的告警率最接近参考 MD。
+
+MSD 和 ACF 的总体均值均按系统等权计算。MISATO 的帧间隔为 80 ps，低于 BioEmu2 propagation 推荐的 1–1,000 ns。4RLT、6S88 和 1D1P 三个复合物贡献了该方法在 MISATO 上 MSD 误差总和的 99.19%，使该组 32 个复合物的均值升至 289。同组 MSD 误差中位数分别为 0.551（LQ-Molecule）和 0.644（BioEmu2 propagation）。
+
+<details>
+<summary>查看各方法的 MSD 和 ACF 误差（图 3a,b）</summary>
+
+![五个匹配测试集上的平均 MSD 与 ACF 误差，按方法标出实际覆盖的系统数。](assets/fig3ab.png)
+
+</details>
+
+在另一项单 GPU 速度测试中（图 1d），生成 20 个未来帧时，纯神经采样用时 **2.6 秒**，加入局部松弛后用时 **18.9 秒**。两者的骨架 Cα RMSF 与 200 ns 参考 MD 的 Pearson 相关系数分别为 0.85 和 0.86。加入局部松弛后的吞吐量为 18–100 ns 显式水 OpenMM GaMD 对照的 **132–585 倍**。
 
 ## 推理与论文评测
 
@@ -17,7 +40,7 @@
 ## 模型架构
 
 Protenix 和 OpenFold 提供静态 Pairformer、原子注意力和扩散骨干组件。
-LQ-molecule 通过 [CoreIntegration](src/lq_molecule/model/core.py) 将当前状态、历史记忆和位移尺度接入骨干，在同一文件的时序块和坐标解码器中加入连续物理时间与扭转更新。
+LQ-Molecule 通过 [CoreIntegration](src/lq_molecule/model/core.py) 将当前状态、历史记忆和位移尺度接入骨干，在同一文件的时序块和坐标解码器中加入连续物理时间与扭转更新。
 [采样器](src/lq_molecule/sampler_schedules.py) 为每条轨迹选择历史，并向去噪过程提供噪声和引导回调。
 力场引导流程见 [求解器入口](src/lq_molecule/physics_core/certified_solver.py) 和 [窗口恢复策略](src/lq_molecule/physics_core/window_policy.py)。各阶段对应的代码见[英文架构表](README.md#architecture-and-extension-points)。
 
@@ -46,6 +69,9 @@ pip install ".[hub,physics]"  # 力场引导推理
 安装后可直接使用命令行工具 `lq-molecule-predict`（或 `python run_online.py`）：
 
 ### （1）蛋白 / 蛋白-配体 + 在线力场引导与回退修复
+
+在结合柔红霉素的 LmrR（3F8F）中，从 45–68 ns 到 215–238 ns 窗口，口袋宽度的中位数在 LQ-Molecule 轨迹中增加 **9.7 Å**，在参考 MD 中增加 **12.8 Å**。下方显式指定文件的短程示例按 1 ns 间隔生成 40 个未来帧。[图 3d 的轨迹与结构对照](assets/3f8f.png)
+
 ```bash
 # 标准任务目录模式
 lq-molecule-predict --task-root /path/to/task_root --case <CASE_ID> --gpu 0 --workers 8
@@ -63,6 +89,9 @@ lq-molecule-predict \
 ```
 
 ### （2）RNA 全原子动力学推理（自动识别核苷酸并启用 RNA 采样调度）
+
+在 RNADynBench 的 30 个 RNA 上，LQ-Molecule 和 BioEmu2 propagation 的 C1′ RMSF 平均绝对误差分别为 **1.25 Å** 和 **2.97 Å**，参考主成分空间中的平均 Wasserstein 距离（W₂）分别为 **3.70 Å** 和 **5.09 Å**。单个案例 1Y26 A 链的多滞后 MSD 误差分别为 **0.108** 和 **0.860**。论文的 RNA 时间评测采用 1 ns 间隔，下方短程示例采用 0.5 ns。[图 2f 的 30 个 RNA 结果](assets/rna.png)
+
 ```bash
 lq-molecule-predict \
   --rna-case-dir /path/to/rna_case_dir \
@@ -74,6 +103,9 @@ lq-molecule-predict \
 ```
 
 ### （3）逆向时间倒推（Backward Retrodiction）
+
+在 6PI5 案例中，以锚点及后续观测坐标重建 20 ns 前的构象，口袋 RMSD 为 **0.87 Å**，配体 RMSD 为 **0.61 Å**。[图 5f 的结构与位点误差](assets/6pi5.png)
+
 ```bash
 lq-molecule-predict \
   --neural-only \
@@ -86,6 +118,9 @@ lq-molecule-predict \
 ```
 
 ### （4）双态过渡路径桥接插值（Two-State Interpolation，输出含首尾共 21 帧）
+
+腺苷酸激酶（AdK）以 4AKE 和 1AKE 为两端。采样五条路径时，对留出晶体结构 1E4Y 的 RMSD 为 **0.95 Å**（图 5a）。图 5c 标注的 **0.75 Å** 衡量 1.6、20、200 ns 三种时长下所得 Cα 过渡路径之间的差异。[图 5c 的路径对照](assets/adk.png)
+
 ```bash
 lq-molecule-predict \
   --direction interpolate \

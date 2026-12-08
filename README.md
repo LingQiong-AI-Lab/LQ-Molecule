@@ -13,7 +13,7 @@ Predict how a biomolecule moves from a starting structure, reconstruct an earlie
 Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉  
 LingQiong AI Lab · † Equal contribution · ✉ [Correspondence](mailto:jason.zhixiang.ren@outlook.com)
 
-[Paper](#citation) · [Model weights](https://huggingface.co/LingQiong-Lab/LQ-molecule) · [Quickstart](#quickstart) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
+[Benchmarks](#benchmark-results) · [Citation](#citation) · [Model weights](https://huggingface.co/LingQiong-Lab/LQ-molecule) · [Quickstart](#quickstart) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
 
 <p align="center">
   <a href="assets/ensemble-fidelity-throughput.png"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="Ensemble fidelity across five matched test sets (262 systems) and throughput versus fidelity on a single NVIDIA GPU."></a>
@@ -22,9 +22,32 @@ LingQiong AI Lab · † Equal contribution · ✉ [Correspondence](mailto:jason.
 <details>
 <summary>Read the paper abstract</summary>
 
-Advances in biomolecular structure prediction have transformed structural biology, yet understanding the finite-temperature dynamics underlying molecular recognition, conformational transitions and biological function remains a central challenge. Here we introduce LQ-Molecule, a unified non-Markovian generative model for all-atom biomolecular dynamics across proteins, non-covalent protein–ligand complexes and structured RNAs. Motivated by the history dependence that arises when solvent degrees of freedom are integrated out, LQ-Molecule incorporates a multiscale memory mechanism into a dual-track spatiotemporal diffusion architecture trained on solute trajectories from explicit-solvent molecular dynamics simulations. Starting from a single structure—without external equilibration or multiple sequence alignments—or from multi-lag conformations, LQ-Molecule generates trajectories spanning hundreds of nanoseconds at substantially reduced computational cost, reproducing key features of reference conformational distributions, local geometry and temporal correlations while improving agreement with selected experimental observables relative to static structures. Beyond forward trajectory generation, LQ-Molecule enables conformational transition-pathway generation without predefined collective variables, reconstruction of sparsely sampled trajectories, and inference of earlier conformations from subsequent coordinate observations without velocity inputs. We further demonstrate applications in exploring cryptic binding pockets, resolving candidate transient intermediates and kinetic readouts, and characterizing mutation-dependent conformational responses associated with drug resistance and protein function. By unifying trajectory generation and reconstruction, LQ-Molecule provides a general framework for connecting biomolecular dynamics to biological function.
+Advances in biomolecular structure prediction have transformed structural biology, yet understanding the finite-temperature dynamics underlying molecular recognition, conformational transitions and biological function remains a central challenge. Here we introduce **LQ-Molecule**, a non-Markovian generative model of all-atom dynamics for proteins, non-covalent protein–ligand complexes and nucleic acids. Inspired by the history dependence arising from integrating out solvent degrees of freedom, LQ-Molecule incorporates a multiscale memory mechanism into a dual-track spatiotemporal diffusion architecture. Trained on explicit-solvent solute trajectories, LQ-Molecule generates multi-hundred-nanosecond trajectories from a single structure—without external equilibration or user-supplied multiple sequence alignments—or from multi-lag conformations. **Across five matched benchmarks (262 systems), LQ-Molecule achieves state-of-the-art overall performance in conformational distributions, temporal correlations and local geometry relative to leading trajectory, sampling and structure-prediction models.** In a single-GPU benchmark spanning 22 models, LQ-Molecule achieves **over 100-fold acceleration** relative to explicit-solvent enhanced sampling. Generated ensembles also improve agreement with experimental observables over static structures. Beyond forward simulation, unified temporal conditioning enables collective-variable-free transition-pathway generation, sparse trajectory reconstruction and velocity-free retrodiction. Applications to cryptic pockets, transient intermediates, binding kinetics and mutation-dependent functional responses connect biomolecular dynamics with biological function.
 
 </details>
+
+## Benchmark results
+
+The five matched test sets comprise 86 mdCATH proteins, 82 ATLAS proteins, 32 MISATO complexes, 32 PDBbind complexes with reference MD generated for this study, and 30 structured RNAs from RNADynBench. LQ-Molecule ranked first by point estimate on all ten ensemble metrics in Table 1. For the two protein flexibility rankings, the paired 95% bootstrap intervals for the difference from BioKinema included zero.
+
+| Measure | Systems | LQ-Molecule | Reference or comparator |
+| --- | ---: | ---: | --- |
+| Outputs with a local geometry alert (Fig. 2b) | 262 | **5.32%** | 3.67% in reference MD |
+| Mean multi-lag mean-square displacement (MSD) error (Fig. 3a) | 262 | **0.495** | 35.89 for BioEmu2 propagation |
+| Mean autocorrelation (ACF) area error across the first three reference principal components (Fig. 3b) | 262 | **0.2392** | 0.2519 for BioEmu2 propagation |
+
+For local geometry, each cohort contributed equally after averaging the fraction of flagged outputs across its systems. Of the eight methods with full coverage, LQ-Molecule came closest to reference MD.
+
+For MSD and ACF, each system contributed equally. On MISATO, the 80 ps interval falls below the 1–1,000 ns range recommended for BioEmu2 propagation. Three complexes (4RLT, 6S88 and 1D1P) accounted for 99.19% of its summed MSD error on MISATO and raised its 32-complex mean to 289. The median MSD errors on those 32 complexes were 0.551 for LQ-Molecule and 0.644 for BioEmu2 propagation.
+
+<details>
+<summary>Compare MSD and ACF errors across all evaluated methods (Fig. 3a,b)</summary>
+
+![Mean MSD and ACF errors across five matched test sets, with the number of systems evaluated for each method.](assets/fig3ab.png)
+
+</details>
+
+In a separate single-GPU benchmark (Fig. 1d), generating 20 future frames took **2.6 s** with neural sampling alone and **18.9 s** with local relaxation. Backbone Cα RMSF correlations with the 200 ns MD reference were 0.85 and 0.86, respectively. With local relaxation, throughput was **132–585 times** that of the 18–100 ns explicit-water OpenMM GaMD runs.
 
 ## Highlights
 
@@ -67,10 +90,10 @@ with np.load("outputs/first-run/trajectory.npz") as trajectory:
 
 ### Predict a ligand-binding pocket opening
 
-In daunomycin-bound LmrR (**3F8F**), the distance across the pocket mouth increased between the 45–68 ns and 215–238 ns windows. The median opening was **9.7 Å** in the model trajectory and **12.8 Å** in reference MD. The shaded intervals mark the two comparison windows alongside representative pocket snapshots. For guided inference on your own complex, supply the packed input, chemistry bundle, force-field parameters and repair mapping:
+In daunomycin-bound LmrR (**3F8F**), the distance across the pocket mouth increased between the 45–68 ns and 215–238 ns windows. The increase in median pocket width between the two windows was **9.7 Å** for LQ-Molecule and **12.8 Å** for reference MD. The shaded intervals mark the two comparison windows alongside representative pocket snapshots. The short guided-run example below requests 40 future frames at 1 ns intervals and uses a packed input, chemistry bundle, force-field parameters and repair mapping.
 
 <p align="center">
-  <img src="assets/3f8f.png" width="880" alt="Pocket opening trajectory and representative conformational snapshots for daunomycin-bound LmrR (3F8F)">
+  <img src="assets/3f8f.png" width="880" alt="LmrR pocket width over time and matched MD and LQ-Molecule structures at 57, 169 and 224 ns, with daunomycin shown as spheres.">
 </p>
 
 ```bash
@@ -89,7 +112,9 @@ lq-molecule-predict \
 
 ### Measure RNA motion
 
-For structured RNA **1Y26, chain A**, LQ-Molecule had an MSD error of **0.108**, compared with **0.860** for BioEmu-2 propagation against the same MD reference. This case-level readout measures displacement over time. The paper separately reports nucleotide flexibility and ensemble spread across 30 structured RNAs in Fig. 2f (shown below, including 1Y26). Use `--rna-case-dir` with the feature file, canonical coordinates, coordinate mask and bonds:
+Across 30 structured RNAs from RNADynBench (Fig. 2f), the mean C1′ RMSF absolute error was **1.25 Å** for LQ-Molecule and **2.97 Å** for BioEmu2 propagation. The mean Wasserstein distance (W₂) in reference principal-component space was **3.70 Å** and **5.09 Å**, respectively.
+
+For **1Y26, chain A**, the multi-lag MSD error was **0.108** for LQ-Molecule and **0.860** for BioEmu2 propagation. The RNA temporal benchmark used a 1 ns interval. The short example below uses 0.5 ns and reads the feature file, canonical coordinates, coordinate mask and bonds from `--rna-case-dir`.
 
 <p align="center">
   <img src="assets/rna.png" width="880" alt="Nucleotide flexibility (C1' RMSF MAE) and ensemble spread (reference PCA W2) across 30 structured RNAs">
@@ -120,7 +145,7 @@ lq-molecule-predict \
 
 ### Bridge two experimentally resolved states
 
-For adenylate kinase (**AdK**), **4AKE** and **1AKE** specify the open and closed endpoints. A third crystal structure, **1E4Y**, was withheld to assess the intermediate. The paper reports **0.95 Å RMSD** to that intermediate at a five-path sampling budget (down to **0.75 Å** across physical horizons). The plot follows the mean path in LID and NMP domain angles. Use `--direction interpolate` with the starting feature pack and endpoint coordinates in matching atom order:
+For adenylate kinase (**AdK**), **4AKE** and **1AKE** specify the open and closed endpoints. A third crystal structure, **1E4Y**, was withheld to assess the intermediate. With five sampled paths, the reported RMSD to the withheld 1E4Y structure was **0.95 Å** (Fig. 5a). The plot below shows LID and NMP domain angles. Its **0.75 Å** annotation measures the difference between Cα transition paths generated over 1.6, 20 and 200 ns (Fig. 5c and Supplementary Fig. 4a). Use `--direction interpolate` with the starting feature pack and endpoint coordinates in matching atom order:
 
 <p align="center">
   <img src="assets/adk.png" width="840" alt="Adenylate kinase domain arrangement and transition pathways between 4AKE and 1AKE">
