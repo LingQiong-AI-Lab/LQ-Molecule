@@ -1,9 +1,9 @@
 # LQ-Molecule 1.0.0 中文快速使用指南
 
-本仓库为 **LQ-Molecule**（*LQ-Molecule: Modeling all-atom biomolecular dynamics*，Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉ · **LingQiong AI Lab**）的官方推理代码库。模型权重（纯 `SafeTensors` 格式，`6,228` 个张量，独立的 CCD 词典含经校验的 pickle 文件）托管于 Hugging Face Hub（[`LingQiong-Lab/LQ-molecule`](https://huggingface.co/LingQiong-Lab/LQ-molecule)）。
+本仓库为 **LQ-Molecule**（*LQ-Molecule: Modeling all-atom biomolecular dynamics*，Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉ · **LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China**）的官方推理代码库。模型权重（纯 `SafeTensors` 格式，`6,228` 个张量，独立的 CCD 词典含经校验的 pickle 文件）托管于 Hugging Face Hub（[`LingQiongAILab/LQ-Molecule`](https://huggingface.co/LingQiongAILab/LQ-Molecule)）。
 
 <p align="center">
-  <a href="assets/ensemble-fidelity-throughput.png"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="上图比较五个匹配测试集（262 个体系）的构象系综保真度，下图比较单张 NVIDIA GPU 上的吞吐量与保真度。"></a>
+  <a href="assets/ensemble-fidelity-throughput.pdf"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="上图比较五个匹配测试集（262 个体系）的构象系综保真度，下图比较单张 NVIDIA GPU 上的吞吐量与保真度。"></a>
 </p>
 
 ## 论文评测结果
@@ -153,7 +153,7 @@ for seg in traj["dynamics_segments"]:                         # 动力学自相�
 
 ## 4. 许可证说明
 
-本项目的原创代码与预训练模型权重遵循 [LQ-molecule Non-Commercial Academic Research License v1.0](LICENSE)（仅限非商业学术研究使用）。第三方组件沿用各自上游许可，详见 [NOTICE](NOTICE)。
+本仓库的推理代码采用[学术研究许可证](LICENSE)。[Hugging Face 上的模型权重](https://huggingface.co/LingQiongAILab/LQ-Molecule)采用 [CC BY-NC-SA 4.0](https://huggingface.co/LingQiongAILab/LQ-Molecule/blob/main/LICENSE)。第三方组件沿用各自上游许可，详见 [NOTICE](NOTICE)。
 
 ---
 

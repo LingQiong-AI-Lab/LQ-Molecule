@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "lq-molecule"
 version = "1.0.0"
-description = "LQ-molecule: Unified all-atom biomolecular dynamics, state bridging, and force-field guided inference"
+description = "LQ-Molecule: Unified all-atom biomolecular dynamics, state bridging, and force-field guided inference"
 readme = "README.md"
 requires-python = ">=3.10"
 license = { file = "LICENSE" }

@@ -7,7 +7,7 @@ import hashlib
 import os
 from pathlib import Path
 
-DEFAULT_HF_REPO_ID = os.environ.get("LQ_MOLECULE_HF_REPO", "LingQiong-Lab/LQ-molecule")
+DEFAULT_HF_REPO_ID = os.environ.get("LQ_MOLECULE_HF_REPO", "LingQiongAILab/LQ-Molecule")
 
 
 def sha256_file(path: str | Path) -> str:
@@ -71,8 +71,12 @@ def resolve_pretrained_dir(pretrained_model_name_or_path: str | Path | None = No
         ],
     ))
     root = _require_local_model(downloaded)
-    if sha256_file(root / "weights/config.json") != "0b1ab66e0d3124e41345dd363309f511e4ffe2b97a3703dc0a08ebc100ac7330":
-        raise ValueError("Downloaded configuration does not match LQ-molecule 1.0.0")
+    if sha256_file(root / "weights/config.json") not in {
+        "0b1ab66e0d3124e41345dd363309f511e4ffe2b97a3703dc0a08ebc100ac7330",  # Original release configuration
+        "9aef2cd6f60927d4738d7a7c448e73e1876c3438cae47ef9031204bcf76ba849",  # Published weight license
+        "13d1d5cd948358d7091c9e54a36b31e8d224a6cc96106018a63df2f6a6844bf9",  # Manuscript display name
+    }:
+        raise ValueError("Downloaded configuration does not match LQ-Molecule 1.0.0")
     return root
 
 

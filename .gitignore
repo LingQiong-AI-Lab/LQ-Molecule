@@ -25,7 +25,7 @@ jobs/
 repair_session_*/
 proposals/
 static_trunk_cache.pt
-# Large binary weights and chemical component dictionaries are hosted on Hugging Face Hub (LingQiong-Lab/LQ-molecule)
+# Large binary weights and chemical component dictionaries are hosted on Hugging Face Hub (LingQiongAILab/LQ-Molecule)
 weights/*.safetensors
 assets/ccd/*.cif
 assets/ccd/*.pkl

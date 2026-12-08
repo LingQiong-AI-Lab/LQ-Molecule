@@ -164,7 +164,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument(
         "--model-dir",
         default=None,
-        help="Local pretrained directory or Hugging Face Hub repo ID (default: local weights/ or LingQiong-Lab/LQ-molecule).",
+        help="Local pretrained directory or Hugging Face Hub repo ID (default: local weights/ or LingQiongAILab/LQ-Molecule).",
     )
     p.add_argument("--case", default=None, help="Case ID under <task-root>/tasks/<case>.json.")
     p.add_argument(

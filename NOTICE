@@ -1,11 +1,12 @@
-LQ-molecule Notices and Third-Party Software Attributions
+LQ-Molecule Notices and Third-Party Software Attributions
 ===================================================
 
 LQ-Molecule: Modeling all-atom biomolecular dynamics
 Copyright (c) 2026 LingQiong AI Lab. All rights reserved.
 
-LingQiong AI Lab releases its original contributions and pretrained weights
-under the LQ-molecule Non-Commercial Academic Research License v1.0 (see LICENSE).
+The inference code in this repository is distributed under the academic research
+license in LICENSE. The model weights released on Hugging Face are separately
+licensed under CC BY-NC-SA 4.0: https://huggingface.co/LingQiongAILab/LQ-Molecule/blob/main/LICENSE
 Bundled third-party materials retain the terms stated in their source headers.
 The project license does not restrict rights granted directly under those terms.
 

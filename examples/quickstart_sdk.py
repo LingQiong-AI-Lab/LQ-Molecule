@@ -11,7 +11,7 @@ from lq_molecule import LQMoleculePredictor
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="LQ-molecule Python SDK Quickstart")
+    ap = argparse.ArgumentParser(description="LQ-Molecule Python SDK Quickstart")
     ap.add_argument("--input-pt", required=True, help="Path to input.pt")
     ap.add_argument("--out-dir", default="outputs/sdk_demo", help="Output directory")
     ap.add_argument("--model-dir", default=None, help="Local model directory or Hugging Face repo ID")

@@ -1,8 +1,8 @@
 {
   "model_type": "lq-molecule",
-  "model_name": "LQ-molecule",
+  "model_name": "LQ-Molecule",
   "organization": "LingQiong AI Lab",
-  "license": "LQ-molecule-Academic-NonCommercial-1.0",
+  "license": "CC-BY-NC-SA-4.0",
   "version": "1.0.0",
   "weights_sha256": "fddb0c55b27e8a1bc3c826f783cca60ae738b6161d328350fb0a0be94aded213",
   "core": {

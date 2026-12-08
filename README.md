@@ -1,7 +1,7 @@
 # LQ-Molecule
 
 [![Organization](https://img.shields.io/badge/Organization-LingQiong%20AI%20Lab-0A66C2.svg)](https://github.com/LingQiong-AI-Lab)
-[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-LingQiong--Lab%2FLQ--molecule-ffcc00.svg)](https://huggingface.co/LingQiong-Lab/LQ-molecule)
+[![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-LingQiongAILab%2FLQ--Molecule-ffcc00.svg)](https://huggingface.co/LingQiongAILab/LQ-Molecule)
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![PyTorch 2.4+](https://img.shields.io/badge/PyTorch-2.4%2B-ee4c2c.svg)](https://pytorch.org/)
 [![Weights: SafeTensors](https://img.shields.io/badge/Weights-SafeTensors-brightgreen.svg)](https://huggingface.co/docs/safetensors)
@@ -11,12 +11,12 @@ Predict how a biomolecule moves from a starting structure, reconstruct an earlie
 
 **LQ-Molecule: Modeling all-atom biomolecular dynamics**  
 Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉  
-LingQiong AI Lab · † Equal contribution · ✉ [Correspondence](mailto:jason.zhixiang.ren@outlook.com)
+LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China · † Equal contribution · ✉ [Correspondence](mailto:jason.zhixiang.ren@outlook.com)
 
-[Benchmarks](#benchmark-results) · [Citation](#citation) · [Model weights](https://huggingface.co/LingQiong-Lab/LQ-molecule) · [Quickstart](#quickstart) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
+[Benchmarks](#benchmark-results) · [Citation](#citation) · [Model weights](https://huggingface.co/LingQiongAILab/LQ-Molecule) · [Quickstart](#quickstart) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
 
 <p align="center">
-  <a href="assets/ensemble-fidelity-throughput.png"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="Ensemble fidelity across five matched test sets (262 systems) and throughput versus fidelity on a single NVIDIA GPU."></a>
+  <a href="assets/ensemble-fidelity-throughput.pdf"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="Ensemble fidelity across five matched test sets (262 systems) and throughput versus fidelity on a single NVIDIA GPU."></a>
 </p>
 
 <details>
@@ -67,7 +67,7 @@ lq-molecule-predict --help
 
 Alternatively, install via `pip` into an existing environment (`pip install ".[hub]"` for neural inference, or `pip install ".[hub,physics]"` for force-field guided inference; pass `--physics-python /path/to/openmm_env/bin/python` if OpenMM is installed in a separate environment).
 
-For a first CUDA run, supply a trusted packed feature file (`input.pt`) and either a local model directory (`--model-dir` or `LQ_MOLECULE_HOME` containing `weights/model.safetensors`, `weights/config.json` and `assets/ccd/`) or omit `--model-dir` to download and SHA-256-verify weights automatically from [`LingQiong-Lab/LQ-molecule`](https://huggingface.co/LingQiong-Lab/LQ-molecule). See [INPUTS.md](INPUTS.md) for the prepared feature contract; this release does not bundle raw PDB/mmCIF/SMILES preprocessing or example test data. Use a new output directory for each run:
+For a first CUDA run, supply a trusted packed feature file (`input.pt`) and either a local model directory (`--model-dir` or `LQ_MOLECULE_HOME` containing `weights/model.safetensors`, `weights/config.json` and `assets/ccd/`) or omit `--model-dir` to download and SHA-256-verify weights automatically from [`LingQiongAILab/LQ-Molecule`](https://huggingface.co/LingQiongAILab/LQ-Molecule). See [INPUTS.md](INPUTS.md) for the prepared feature contract; this release does not bundle raw PDB/mmCIF/SMILES preprocessing or example test data. Use a new output directory for each run:
 
 ```bash
 INPUT_PT=/path/to/input.pt
@@ -167,7 +167,7 @@ lq-molecule-predict \
 ```python
 from lq_molecule import LQMoleculePredictor
 
-predictor = LQMoleculePredictor.from_pretrained("LingQiong-Lab/LQ-molecule", device="cuda:0")
+predictor = LQMoleculePredictor.from_pretrained("LingQiongAILab/LQ-Molecule", device="cuda:0")
 
 # Forward or backward trajectory rollout
 res = predictor.predict_rollout(
@@ -220,7 +220,7 @@ The vendored Protenix and OpenFold code provides the static Pairformer, atom att
 | Force-field guidance and recovery | [Guided rollout](src/lq_molecule/guided_runtime.py) and [CertifiedPhysicsSolver](src/lq_molecule/physics_core/certified_solver.py) | Screens the initial anchor, guides proposals during denoising, and certifies repaired geometry in the backend selected by [solver_factory.py](src/lq_molecule/physics_core/solver_factory.py) under [window_policy.py](src/lq_molecule/physics_core/window_policy.py). |
 
 ```text
-LQ-molecule/
+LQ-Molecule/
 ├── run_online.py            # Standalone CLI entry point (equivalent to `lq-molecule-predict`)
 ├── INPUTS.md                # Prepared feature & chemistry bundle contract
 ├── weights/config.json      # Model architecture & inference configuration (+ weights SHA-256)
@@ -242,4 +242,4 @@ LQ-molecule/
 
 ## License and acknowledgments
 
-Original **LQ-Molecule** inference code and pretrained model weights are released for **Non-Commercial Academic Research** under the [LQ-molecule Non-Commercial Academic Research License v1.0](LICENSE). We acknowledge Protenix and OpenFold for structural modeling primitives, TorchMD-Net for equivariant graph components, and the OpenMM and OpenFF communities for the molecular mechanics tools used by the guidance pipeline. Bundled third-party components retain their upstream terms; see the [third-party notices](NOTICE).
+The inference code is distributed under the [academic research license](LICENSE). The [model weights on Hugging Face](https://huggingface.co/LingQiongAILab/LQ-Molecule) are released under [CC BY-NC-SA 4.0](https://huggingface.co/LingQiongAILab/LQ-Molecule/blob/main/LICENSE). We acknowledge Protenix and OpenFold for structural modeling primitives, TorchMD-Net for equivariant graph components, and the OpenMM and OpenFF communities for the molecular mechanics tools used by the guidance pipeline. Bundled third-party components retain their upstream terms; see the [third-party notices](NOTICE).
