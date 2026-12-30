@@ -1,16 +1,15 @@
-# Prepared input contract
-
-LQ-molecule accepts prepared model features. It does not include a raw PDB/mmCIF/SMILES preprocessing or force-field parameterization pipeline. The paths in the quickstart commands refer to files you prepare for the same molecular system; this release supplies no example test cases or benchmark data.
+# Inference inputs
 
 ## Neural inference
 
-`--input-pt` must point to a `torch.save` file containing a feature dictionary, or a dictionary with a `features` member. The loader uses `torch.load(..., weights_only=True)`, so provide plain tensors, numbers, strings and nested dictionaries rather than custom Python objects. Required model features include current all-atom coordinates and masks (`core_current_xyz`, `core_atom_mask`), atom-to-token mapping (`atom_to_token_idx`), residue and element features, covalent bonds and the pretrained backbone input features. If static Pairformer features (`s_inputs`, `s`, `z`) are absent, the loader computes them from the backbone input features on a GPU. A file containing only Cartesian coordinates is insufficient.
-
-For a prepared feature file, start with:
+Use the [preparation scripts](examples/README.md) to convert a PDB or mmCIF structure to `input.pt`. Run from the repository root with a local model directory containing `weights/` and `assets/ccd/`.
 
 ```bash
-lq-molecule-predict --neural-only --input-pt /path/to/input.pt --out-dir outputs/neural --future-frames 40 --dt-ns 1.0 --gpu 0
+MODEL_DIR=/path/to/local/model
+python examples/prepare_rna.py examples/rna.cif --model-dir "$MODEL_DIR" --out input.pt
 ```
+
+Pass a trusted file to `--input-pt`. Use `--dt-ns 0.5` for the RNA example and `--dt-ns 1` for the protein and complex examples. See the [quickstart](README.md#quickstart) for the prediction command.
 
 ## Force-field guided inference
 
@@ -22,6 +21,6 @@ The following inputs must describe the same atom ordering and chemical system:
 - `--repair-mapping`: a NumPy `.npz` file containing a `perm` integer permutation from observed heavy atoms to the chemistry bundle's heavy-atom order. The CLI rejects a non-permutation or atom-count mismatch.
 - `--anchor-npz`: optional initial-anchor metadata.
 
-The package checks file presence and selected consistency conditions, but it does not construct these files. Do not mix bundles or parameter sets from different systems. If you have only a raw structure, prepare these inputs with a compatible external preprocessing and force-field workflow before using the guided command.
+Prepare the force-field bundle, parameters and atom mapping separately for the same system.
 
 The `--physics-python` interpreter used for guided inference must have OpenMM, NumPy, SciPy, PyTorch and Numba installed. The Conda environment includes them; if you use a separate OpenMM environment, install these dependencies there as well.

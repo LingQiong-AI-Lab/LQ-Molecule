@@ -1,0 +1,61 @@
+data_rna
+#
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.pdbx_PDB_ins_code
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.auth_seq_id
+_atom_site.auth_comp_id
+_atom_site.auth_asym_id
+_atom_site.auth_atom_id
+_atom_site.pdbx_PDB_model_num
+ATOM 1 O "O5'" . C A 1 1 ? 0.415 -0.733 -2.721 1.00 0.00 1 C A "O5'" 1
+ATOM 2 C "C5'" . C A 1 1 ? -0.546 0.181 -2.193 1.00 0.00 1 C A "C5'" 1
+ATOM 3 C "C4'" . C A 1 1 ? -1.189 -0.419 -0.942 1.00 0.00 1 C A "C4'" 1
+ATOM 4 O "O4'" . C A 1 1 ? -0.190 -0.648 0.076 1.00 0.00 1 C A "O4'" 1
+ATOM 5 C "C3'" . C A 1 1 ? -2.178 0.583 -0.307 1.00 0.00 1 C A "C3'" 1
+ATOM 6 O "O3'" . C A 1 1 ? -3.518 0.283 -0.703 1.00 0.00 1 C A "O3'" 1
+ATOM 7 C "C2'" . C A 1 1 ? -2.001 0.373 1.215 1.00 0.00 1 C A "C2'" 1
+ATOM 8 O "O2'" . C A 1 1 ? -3.228 -0.059 1.806 1.00 0.00 1 C A "O2'" 1
+ATOM 9 C "C1'" . C A 1 1 ? -0.924 -0.729 1.317 1.00 0.00 1 C A "C1'" 1
+ATOM 10 N N1 . C A 1 1 ? -0.036 -0.470 2.453 1.00 0.00 1 C A N1 1
+ATOM 11 C C2 . C A 1 1 ? 0.652 0.683 2.514 1.00 0.00 1 C A C2 1
+ATOM 12 O O2 . C A 1 1 ? 0.529 1.504 1.620 1.00 0.00 1 C A O2 1
+ATOM 13 N N3 . C A 1 1 ? 1.467 0.945 3.535 1.00 0.00 1 C A N3 1
+ATOM 14 C C4 . C A 1 1 ? 1.620 0.070 4.520 1.00 0.00 1 C A C4 1
+ATOM 15 N N4 . C A 1 1 ? 2.464 0.350 5.569 1.00 0.00 1 C A N4 1
+ATOM 16 C C5 . C A 1 1 ? 0.916 -1.151 4.483 1.00 0.00 1 C A C5 1
+ATOM 17 C C6 . C A 1 1 ? 0.087 -1.399 3.442 1.00 0.00 1 C A C6 1
+ATOM 18 P P . U A 1 2 ? -4.343 1.328 -1.599 1.00 0.00 2 U A P 1
+ATOM 19 O OP1 . U A 1 2 ? -5.705 0.804 -1.841 1.00 0.00 2 U A OP1 1
+ATOM 20 O OP2 . U A 1 2 ? -4.439 2.737 -0.826 1.00 0.00 2 U A OP2 1
+ATOM 21 O "O5'" . U A 1 2 ? -3.592 1.539 -3.008 1.00 0.00 2 U A "O5'" 1
+ATOM 22 C "C5'" . U A 1 2 ? -4.370 2.474 -3.755 1.00 0.00 2 U A "C5'" 1
+ATOM 23 C "C4'" . U A 1 2 ? -3.707 2.720 -5.111 1.00 0.00 2 U A "C4'" 1
+ATOM 24 O "O4'" . U A 1 2 ? -3.643 1.490 -5.870 1.00 0.00 2 U A "O4'" 1
+ATOM 25 C "C3'" . U A 1 2 ? -4.567 3.669 -5.975 1.00 0.00 2 U A "C3'" 1
+ATOM 26 O "O3'" . U A 1 2 ? -4.068 5.006 -5.898 1.00 0.00 2 U A "O3'" 1
+ATOM 27 C "C2'" . U A 1 2 ? -4.417 3.116 -7.409 1.00 0.00 2 U A "C2'" 1
+ATOM 28 O "O2'" . U A 1 2 ? -3.825 4.097 -8.264 1.00 0.00 2 U A "O2'" 1
+ATOM 29 C "C1'" . U A 1 2 ? -3.481 1.899 -7.246 1.00 0.00 2 U A "C1'" 1
+ATOM 30 N N1 . U A 1 2 ? -3.887 0.820 -8.151 1.00 0.00 2 U A N1 1
+ATOM 31 C C2 . U A 1 2 ? -5.115 0.286 -8.041 1.00 0.00 2 U A C2 1
+ATOM 32 O O2 . U A 1 2 ? -5.879 0.707 -7.195 1.00 0.00 2 U A O2 1
+ATOM 33 N N3 . U A 1 2 ? -5.515 -0.703 -8.863 1.00 0.00 2 U A N3 1
+ATOM 34 C C4 . U A 1 2 ? -4.680 -1.182 -9.807 1.00 0.00 2 U A C4 1
+ATOM 35 O O4 . U A 1 2 ? -5.039 -2.080 -10.547 1.00 0.00 2 U A O4 1
+ATOM 36 C C5 . U A 1 2 ? -3.382 -0.631 -9.929 1.00 0.00 2 U A C5 1
+ATOM 37 C C6 . U A 1 2 ? -3.009 0.363 -9.095 1.00 0.00 2 U A C6 1
+#

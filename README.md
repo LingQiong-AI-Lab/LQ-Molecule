@@ -68,24 +68,16 @@ lq-molecule-predict --help
 
 Alternatively, install via `pip` into an existing environment (`pip install ".[hub]"` for neural inference, or `pip install ".[hub,physics]"` for force-field guided inference; pass `--physics-python /path/to/openmm_env/bin/python` if OpenMM is installed in a separate environment).
 
-For a first CUDA run, supply a trusted packed feature file (`input.pt`) and either a local model directory (`--model-dir` or `LQ_MOLECULE_HOME` containing `weights/model.safetensors`, `weights/config.json` and `assets/ccd/`) or omit `--model-dir` to download and SHA-256-verify weights automatically from [`LingQiongAILab/LQ-Molecule`](https://huggingface.co/LingQiongAILab/LQ-Molecule). See [INPUTS.md](INPUTS.md) for the prepared feature contract; this release does not bundle raw PDB/mmCIF/SMILES preprocessing or example test data. Use a new output directory for each run:
+Use a local copy of the [model](https://huggingface.co/LingQiongAILab/LQ-Molecule) containing `weights/` and `assets/ccd/`. From the repository root, prepare a single protein chain and predict one frame on CUDA:
 
 ```bash
-INPUT_PT=/path/to/input.pt
 MODEL_DIR=/path/to/local/model
-lq-molecule-predict --model-dir "$MODEL_DIR" --input-pt "$INPUT_PT" \
-  --neural-only --future-frames 20 --dt-ns 1.0 --gpu 0 --out-dir outputs/first-run
+python examples/prepare_protein.py examples/protein.pdb --model-dir "$MODEL_DIR" --out input.pt
+lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt input.pt \
+  --out-dir outputs/first-run --future-frames 1 --dt-ns 1
 ```
 
-This forward rollout writes the starting frame and 20 predicted frames at 1 ns intervals. Inspect the coordinates and timestamps together:
-
-```python
-import numpy as np
-
-with np.load("outputs/first-run/trajectory.npz") as trajectory:
-    print(trajectory["positions"].shape)   # (21, observed atoms, 3)
-    print(trajectory["time_ns"][[0, -1]])
-```
+For mmCIF, use `examples/protein.cif` instead. See [examples](examples/README.md) for multichain proteins, RNA and noncovalent protein–ligand complexes. Use fresh output paths. See [INPUTS.md](INPUTS.md) for other input requirements.
 
 ## Use cases
 

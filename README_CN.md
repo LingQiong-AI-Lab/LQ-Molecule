@@ -60,9 +60,18 @@ pip install ".[hub,physics]"  # 力场引导推理
 
 ---
 
-## 输入前提
+## 从 PDB 或 mmCIF 开始
 
-以下命令使用预处理后的张量特征。本发布包不能把原始 PDB/mmCIF 或 SMILES 直接转换为 `input.pt`，也不包含力场化学包生成器。引导推理须另行准备同一体系的化学包、引导参数及原子映射；文件要求见 [INPUTS.md](INPUTS.md)。下方占位路径并非随包提供的示例数据。
+将 `MODEL_DIR` 指向包含 `weights/` 和 `assets/ccd/` 的[本地模型目录](https://huggingface.co/LingQiongAILab/LQ-Molecule)。在仓库根目录运行以下命令，生成单链蛋白输入并用 CUDA 预测一帧。
+
+```bash
+MODEL_DIR=/path/to/local/model
+python examples/prepare_protein.py examples/protein.pdb --model-dir "$MODEL_DIR" --out input.pt
+lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt input.pt \
+  --out-dir outputs/first-run --future-frames 1 --dt-ns 1
+```
+
+使用 mmCIF 时，将输入文件换成 `examples/protein.cif`。多链蛋白、RNA 和非共价蛋白质–配体复合物见[示例](examples/README.md)。每次运行请使用新的输出路径。其他输入要求见 [INPUTS.md](INPUTS.md)。
 
 ## 2. 四大核心推理模式
 

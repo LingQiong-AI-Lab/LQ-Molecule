@@ -1,0 +1,42 @@
+data_multichain
+#
+loop_
+_atom_site.group_PDB
+_atom_site.id
+_atom_site.type_symbol
+_atom_site.label_atom_id
+_atom_site.label_alt_id
+_atom_site.label_comp_id
+_atom_site.label_asym_id
+_atom_site.label_entity_id
+_atom_site.label_seq_id
+_atom_site.pdbx_PDB_ins_code
+_atom_site.Cartn_x
+_atom_site.Cartn_y
+_atom_site.Cartn_z
+_atom_site.occupancy
+_atom_site.B_iso_or_equiv
+_atom_site.auth_seq_id
+_atom_site.auth_comp_id
+_atom_site.auth_asym_id
+_atom_site.auth_atom_id
+_atom_site.pdbx_PDB_model_num
+ATOM 1 N N . GLY A 1 1 ? -0.525 1.360 0.000 1.00 0.00 1 GLY A N 1
+ATOM 2 C CA . GLY A 1 1 ? 0.000 0.000 0.000 1.00 0.00 1 GLY A CA 1
+ATOM 3 C C . GLY A 1 1 ? 1.525 0.000 0.000 1.00 0.00 1 GLY A C 1
+ATOM 4 O O . GLY A 1 1 ? 2.140 -1.065 0.000 1.00 0.00 1 GLY A O 1
+ATOM 5 N N . GLY A 1 2 ? 2.160 1.167 0.000 1.00 0.00 2 GLY A N 1
+ATOM 6 C CA . GLY A 1 2 ? 3.610 1.302 0.000 1.00 0.00 2 GLY A CA 1
+ATOM 7 C C . GLY A 1 2 ? 4.110 2.130 1.176 1.00 0.00 2 GLY A C 1
+ATOM 8 O O . GLY A 1 2 ? 3.330 2.490 2.084 1.00 0.00 2 GLY A O 1
+ATOM 9 O OXT . GLY A 1 2 ? 5.336 2.405 1.183 1.00 0.00 2 GLY A OXT 1
+ATOM 10 N N . GLY B 1 1 ? -0.525 1.360 4.500 1.00 0.00 1 GLY B N 1
+ATOM 11 C CA . GLY B 1 1 ? 0.000 0.000 4.500 1.00 0.00 1 GLY B CA 1
+ATOM 12 C C . GLY B 1 1 ? 1.525 0.000 4.500 1.00 0.00 1 GLY B C 1
+ATOM 13 O O . GLY B 1 1 ? 2.140 -1.065 4.500 1.00 0.00 1 GLY B O 1
+ATOM 14 N N . GLY B 1 2 ? 2.160 1.167 4.500 1.00 0.00 2 GLY B N 1
+ATOM 15 C CA . GLY B 1 2 ? 3.610 1.302 4.500 1.00 0.00 2 GLY B CA 1
+ATOM 16 C C . GLY B 1 2 ? 4.110 2.130 5.676 1.00 0.00 2 GLY B C 1
+ATOM 17 O O . GLY B 1 2 ? 3.330 2.490 6.584 1.00 0.00 2 GLY B O 1
+ATOM 18 O OXT . GLY B 1 2 ? 5.336 2.405 5.683 1.00 0.00 2 GLY B OXT 1
+#

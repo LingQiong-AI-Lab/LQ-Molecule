@@ -68,7 +68,7 @@ LQ-Molecule/
 
 ## Prepared inputs
 
-The commands below require preprocessed `input.pt` model features. Force-field guidance additionally requires a verified chemistry bundle, soft-guidance parameters and atom mapping for the same system. This release does not include a raw-structure preprocessing or force-field bundle generator. See the [input formats](https://github.com/LingQiong-AI-Lab/LQ-Molecule/blob/main/INPUTS.md).
+The commands below require preprocessed `input.pt` model features. Force-field guidance additionally requires a verified chemistry bundle, soft-guidance parameters and atom mapping for the same system. The [examples](https://github.com/LingQiong-AI-Lab/LQ-Molecule/tree/main/examples) prepare neural inputs from PDB or mmCIF. Prepare force-field bundles separately. See the [input formats](https://github.com/LingQiong-AI-Lab/LQ-Molecule/blob/main/INPUTS.md).
 
 ## Quick Usage
 
