@@ -14,18 +14,11 @@ Predict how a biomolecule moves from a starting structure, reconstruct an earlie
 Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉  
 LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China · † Equal contribution · ✉ [Correspondence](mailto:jason.zhixiang.ren@outlook.com)
 
-[Paper PDF](https://arxiv.org/pdf/2612.11317) · [Benchmarks](#benchmark-results) · [Citation](#citation) · [Model weights](https://huggingface.co/LingQiongAILab/LQ-Molecule) · [Quickstart](#quickstart) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
+[Abstract](https://arxiv.org/abs/2612.11317) · [Paper PDF](https://arxiv.org/pdf/2612.11317) · [Benchmarks](#benchmark-results) · [Citation](#citation) · [Model weights](https://huggingface.co/LingQiongAILab/LQ-Molecule) · [Quickstart](#quickstart) · [Examples](examples/README.md) · [Use cases](#use-cases) · [Architecture](#architecture-and-extension-points) · [Input contract](INPUTS.md) · [中文](README_CN.md)
 
 <p align="center">
   <a href="assets/ensemble-fidelity-throughput.pdf"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="Ensemble fidelity across five matched test sets (262 systems) and throughput versus fidelity on a single NVIDIA GPU."></a>
 </p>
-
-<details>
-<summary>Read the paper abstract</summary>
-
-Advances in biomolecular structure prediction have transformed structural biology, yet understanding the finite-temperature dynamics underlying molecular recognition, conformational transitions and biological function remains a central challenge. Here we introduce **LQ-Molecule**, a non-Markovian generative model of all-atom dynamics for proteins, non-covalent protein–ligand complexes and nucleic acids. Inspired by the history dependence arising from integrating out solvent degrees of freedom, LQ-Molecule incorporates a multiscale memory mechanism into a dual-track spatiotemporal diffusion architecture. Trained on explicit-solvent solute trajectories, LQ-Molecule generates multi-hundred-nanosecond trajectories from a single structure—without external equilibration or user-supplied multiple sequence alignments—or from multi-lag conformations. **Across five matched benchmarks (262 systems), LQ-Molecule achieves state-of-the-art overall performance in conformational distributions, temporal correlations and local geometry relative to leading trajectory, sampling and structure-prediction models.** In a single-GPU benchmark spanning 22 models, LQ-Molecule achieves **over 100-fold acceleration** relative to explicit-solvent enhanced sampling. Generated ensembles also improve agreement with experimental observables over static structures. Beyond forward simulation, unified temporal conditioning enables collective-variable-free transition-pathway generation, sparse trajectory reconstruction and velocity-free retrodiction. Applications to cryptic pockets, transient intermediates, binding kinetics and mutation-dependent functional responses connect biomolecular dynamics with biological function.
-
-</details>
 
 ## Benchmark results
 
@@ -58,26 +51,29 @@ In a separate single-GPU benchmark (Fig. 1d), generating 20 future frames took *
 
 ## Quickstart
 
-From the inference source checkout, create the Python 3.11 environment and check the command-line entry point:
+From the repository root, install the package and dependencies for all four examples in a fresh Python 3.10+ environment:
+
+```bash
+python -m pip install ".[hub,examples]"
+```
+
+For force-field guidance, use Conda instead:
 
 ```bash
 conda env create -f environment.yml
 conda activate lq-molecule
-lq-molecule-predict --help
 ```
 
-Alternatively, install via `pip` into an existing environment (`pip install ".[hub]"` for neural inference, or `pip install ".[hub,physics]"` for force-field guided inference; pass `--physics-python /path/to/openmm_env/bin/python` if OpenMM is installed in a separate environment).
-
-Use a local copy of the [model](https://huggingface.co/LingQiongAILab/LQ-Molecule) containing `weights/` and `assets/ccd/`. From the repository root, prepare a single protein chain and predict one frame on CUDA:
+Download the [model and chemical dictionaries](https://huggingface.co/LingQiongAILab/LQ-Molecule) to the Hugging Face cache and predict one frame on CUDA. If you already have `weights/` and `assets/ccd/`, replace the first line with `MODEL_DIR=/path/to/model`.
 
 ```bash
-MODEL_DIR=/path/to/local/model
-python examples/prepare_protein.py examples/protein.pdb --model-dir "$MODEL_DIR" --out input.pt
-lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt input.pt \
-  --out-dir outputs/first-run --future-frames 1 --dt-ns 1
+MODEL_DIR=$(python -c 'from lq_molecule import resolve_pretrained_dir; print(resolve_pretrained_dir())')
+python examples/prepare_protein.py examples/protein.pdb --model-dir "$MODEL_DIR" --out protein.pt
+lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt protein.pt \
+  --out-dir outputs/protein --future-frames 1 --dt-ns 1
 ```
 
-For mmCIF, use `examples/protein.cif` instead. See [examples](examples/README.md) for multichain proteins, RNA and noncovalent protein–ligand complexes. Use fresh output paths. See [INPUTS.md](INPUTS.md) for other input requirements.
+Read the trajectory in `outputs/protein/trajectory.npz`. For mmCIF, substitute `examples/protein.cif`. Use fresh output paths for each run. See [all four examples](examples/README.md) and [input requirements](INPUTS.md).
 
 ## Use cases
 
@@ -90,14 +86,10 @@ In daunomycin-bound LmrR (**3F8F**), the distance across the pocket mouth increa
 </p>
 
 ```bash
-# Workspace layout (tasks/<CASE>.json, inputs/<CASE>/, chemistry/<CASE>/, parameters/<CASE>.npz)
-lq-molecule-predict --task-root /path/to/task_root --case <CASE_ID> --gpu 0 --workers 8
-
-# Explicit single-system files
 lq-molecule-predict \
   --input-pt /path/to/input.pt \
-  --bundle /path/to/chemistry/<CASE_ID> \
-  --parameters /path/to/parameters/<CASE_ID>.npz \
+  --bundle /path/to/chemistry/system \
+  --parameters /path/to/parameters/system.npz \
   --repair-mapping /path/to/repair_mapping.npz \
   --future-frames 40 --dt-ns 1.0 --seed 101 --gpu 0 \
   --out-dir outputs/guided_case
@@ -107,17 +99,16 @@ lq-molecule-predict \
 
 Across 30 structured RNAs from RNADynBench (Fig. 2f), the mean C1′ RMSF absolute error was **1.25 Å** for LQ-Molecule and **2.97 Å** for BioEmu2 propagation. The mean Wasserstein distance (W₂) in reference principal-component space was **3.70 Å** and **5.09 Å**, respectively.
 
-For **1Y26, chain A**, the multi-lag MSD error was **0.108** for LQ-Molecule and **0.860** for BioEmu2 propagation. The RNA temporal benchmark used a 1 ns interval. The short example below uses 0.5 ns and reads the feature file, canonical coordinates, coordinate mask and bonds from `--rna-case-dir`.
+For **1Y26, chain A**, the multi-lag MSD error was **0.108** for LQ-Molecule and **0.860** for BioEmu2 propagation. The RNA temporal benchmark used a 1 ns interval. The synthetic example below uses 0.5 ns. Set `MODEL_DIR` as in the [quickstart](#quickstart).
 
 <p align="center">
   <img src="assets/rna.png" width="880" alt="Nucleotide flexibility (C1' RMSF MAE) and ensemble spread (reference PCA W2) across 30 structured RNAs">
 </p>
 
 ```bash
-lq-molecule-predict \
-  --rna-case-dir /path/to/rna_case_dir \
-  --anchor-frame 0 --future-frames 40 --dt-ns 0.5 --gpu 0 \
-  --out-dir outputs/rna_rollout
+python examples/prepare_rna.py examples/rna.cif --model-dir "$MODEL_DIR" --out rna.pt
+lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt rna.pt \
+  --out-dir outputs/rna --future-frames 1 --dt-ns 0.5
 ```
 
 ### Reconstruct a binding pocket 20 ns earlier
@@ -194,11 +185,11 @@ for seg in traj["dynamics_segments"]:
 | `trajectory_guided.npz` | For a guided run, select `prediction_valid_mask` for conformational observables. A held frame repeats the safe anchor. Use `load_guided_trajectory(...)[ "dynamics_segments" ]` (or `--score-only`) for contiguous gap-free time correlations. |
 | `RESULT.json` | Check completion status and output paths before passing the trajectory to downstream analysis. |
 
-### Inference, benchmark protocols and input safety
+### Scope and input safety
 
-The figures above describe **paper evaluations**. This release provides general-purpose inference: for a single structure without history, the CLI defaults to micro-lag initialization. The manuscript benchmarks used a separate protocol with conditional backward initialization, dataset-specific sampling settings and additional geometry processing; the default command does not reproduce the published benchmark tables, and the benchmark splits and dedicated evaluation pipeline are outside this inference release.
+The examples demonstrate inference with the released weights. They do not reproduce the paper’s benchmark tables.
 
-Use trusted input bundles. The loader checks the published weight (`fddb0c55b27e8a1bc3c826f783cca60ae738b6161d328350fb0a0be94aded213`), configuration and chemical dictionary hashes. Model weights are pure `SafeTensors` (`6,228` tensors); the separate RDKit dictionary is a pickle and is verified against its release SHA-256 before decoding. Tensor input files and caches use restricted loading (`weights_only=True`). The inference package never submits sequences to an online MSA service. Set `LQ_MOLECULE_HF_REVISION` to pin a specific Hub tag or commit SHA, or pass `--model-dir` to run completely offline.
+Use trusted input files. The loader verifies the model weights and chemical dictionaries. For offline use, point `--model-dir` to a local model directory.
 
 ## Architecture and extension points
 
@@ -219,7 +210,7 @@ LQ-Molecule/
 ├── weights/config.json      # Model architecture & inference configuration (+ weights SHA-256)
 ├── assets/                  # Window recovery policy, soft-guidance config & README figures
 ├── src/lq_molecule/         # SDK, model architecture, bundled physics solver & runtime policies
-└── examples/                # CLI and Python SDK quickstart scripts
+└── examples/                # PDB/mmCIF examples, CLI and Python SDK scripts
 ```
 
 ## Citation

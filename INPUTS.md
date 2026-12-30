@@ -2,14 +2,15 @@
 
 ## Neural inference
 
-Use the [preparation scripts](examples/README.md) to convert a PDB or mmCIF structure to `input.pt`. Run from the repository root with a local model directory containing `weights/` and `assets/ccd/`.
+Follow the [quickstart](README.md#quickstart) to install dependencies and set `MODEL_DIR`. From the repository root, prepare a trusted PDB or mmCIF structure and predict one frame:
 
 ```bash
-MODEL_DIR=/path/to/local/model
-python examples/prepare_rna.py examples/rna.cif --model-dir "$MODEL_DIR" --out input.pt
+python examples/prepare_rna.py examples/rna.cif --model-dir "$MODEL_DIR" --out rna.pt
+lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt rna.pt \
+  --out-dir outputs/rna --future-frames 1 --dt-ns 0.5
 ```
 
-Pass a trusted file to `--input-pt`. Use `--dt-ns 0.5` for the RNA example and `--dt-ns 1` for the protein and complex examples. See the [quickstart](README.md#quickstart) for the prediction command.
+Use `--dt-ns 0.5` for RNA and `--dt-ns 1` for the protein and complex [examples](examples/README.md). Use a new feature file and output directory each time.
 
 ## Force-field guided inference
 

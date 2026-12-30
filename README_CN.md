@@ -2,7 +2,11 @@
 
 [![arXiv:2612.11317](https://img.shields.io/badge/arXiv-2612.11317-b31b1b.svg)](https://arxiv.org/abs/2612.11317) · [论文 PDF](https://arxiv.org/pdf/2612.11317)
 
-本仓库为 **LQ-Molecule**（*LQ-Molecule: Modeling all-atom biomolecular dynamics*，Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉ · **LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China**）的官方推理代码库。模型权重（纯 `SafeTensors` 格式，`6,228` 个张量，独立的 CCD 词典含经校验的 pickle 文件）托管于 Hugging Face Hub（[`LingQiongAILab/LQ-Molecule`](https://huggingface.co/LingQiongAILab/LQ-Molecule)）。
+**LQ-Molecule: Modeling all-atom biomolecular dynamics**<br>
+Yi Wang†, Xincheng Zeng†, Sihao Yuan, Shimian Li, Tianyu Zhao, Yilin Han, Zhixiang Ren✉<br>
+LingQiong AI Lab, Shanghai Smart Logic Technology, Shanghai, China · † 共同第一作者 · ✉ 通讯作者
+
+[快速开始](#快速开始) · [四类示例](examples/README.md) · [模型权重](https://huggingface.co/LingQiongAILab/LQ-Molecule) · [输入要求](INPUTS.md) · [English](README.md)
 
 <p align="center">
   <a href="assets/ensemble-fidelity-throughput.pdf"><img src="assets/ensemble-fidelity-throughput.png" width="920" alt="上图比较五个匹配测试集（262 个体系）的构象系综保真度，下图比较单张 NVIDIA GPU 上的吞吐量与保真度。"></a>
@@ -33,9 +37,7 @@
 
 ## 推理与论文评测
 
-本版提供通用推理。单结构且没有历史帧时，默认使用微时滞初始化。论文评测另用带条件判断的倒推初始化、分数据集采样参数及额外几何处理。默认命令不能直接复现论文表格。本包未附测试集划分及专用评测流程。
-
-仅使用可信输入。模型以 SafeTensors 保存，单独提供的 RDKit 词典使用 pickle，解码前会核验哈希。输入和缓存采用受限加载，含自定义对象的旧文件应先在可信环境转换为普通张量字典。推理包不会向在线 MSA 服务发送序列。指定本地模型目录即可离线加载。
+示例演示如何使用已发布的权重进行推理，不能直接复现论文评测表格。请仅使用可信输入。加载时会校验权重与化学组分词典。离线运行时，用 `--model-dir` 指定本地模型目录。
 
 ---
 
@@ -46,52 +48,43 @@ LQ-Molecule 通过 [CoreIntegration](src/lq_molecule/model/core.py) 将当前状
 [采样器](src/lq_molecule/sampler_schedules.py) 为每条轨迹选择历史，并向去噪过程提供噪声和引导回调。
 力场引导流程见 [求解器入口](src/lq_molecule/physics_core/certified_solver.py) 和 [窗口恢复策略](src/lq_molecule/physics_core/window_policy.py)。各阶段对应的代码见[英文架构表](README.md#architecture-and-extension-points)。
 
-## 1. 安装方式
+## 快速开始
+
+在新的 Python 3.10+ 环境中，从仓库根目录安装四类示例所需的依赖。
 
 ```bash
-# 方式一：Conda 一键环境（含 PyTorch GPU 与 OpenMM 物理修复依赖）
+python -m pip install ".[hub,examples]"
+```
+
+如需力场引导，请改用 Conda 安装。
+
+```bash
 conda env create -f environment.yml
 conda activate lq-molecule
-
-# 方式二：Pip 安装（若首次运行需自动从 Hugging Face 下载权重，请一并安装 [hub]）
-pip install ".[hub]"          # 纯神经网络推理
-pip install ".[hub,physics]"  # 力场引导推理
 ```
 
----
-
-## 从 PDB 或 mmCIF 开始
-
-将 `MODEL_DIR` 指向包含 `weights/` 和 `assets/ccd/` 的[本地模型目录](https://huggingface.co/LingQiongAILab/LQ-Molecule)。在仓库根目录运行以下命令，生成单链蛋白输入并用 CUDA 预测一帧。
+以下命令将[模型和化学组分词典](https://huggingface.co/LingQiongAILab/LQ-Molecule)下载到 Hugging Face 缓存，并用 CUDA 预测一帧。如果已有包含 `weights/` 和 `assets/ccd/` 的本地目录，将第一行替换为 `MODEL_DIR=/path/to/model`。
 
 ```bash
-MODEL_DIR=/path/to/local/model
-python examples/prepare_protein.py examples/protein.pdb --model-dir "$MODEL_DIR" --out input.pt
-lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt input.pt \
-  --out-dir outputs/first-run --future-frames 1 --dt-ns 1
+MODEL_DIR=$(python -c 'from lq_molecule import resolve_pretrained_dir; print(resolve_pretrained_dir())')
+python examples/prepare_protein.py examples/protein.pdb --model-dir "$MODEL_DIR" --out protein.pt
+lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt protein.pt \
+  --out-dir outputs/protein --future-frames 1 --dt-ns 1
 ```
 
-使用 mmCIF 时，将输入文件换成 `examples/protein.cif`。多链蛋白、RNA 和非共价蛋白质–配体复合物见[示例](examples/README.md)。每次运行请使用新的输出路径。其他输入要求见 [INPUTS.md](INPUTS.md)。
+轨迹保存在 `outputs/protein/trajectory.npz`。使用 mmCIF 时，将输入文件换成 `examples/protein.cif`。每次运行请使用新的输出路径。另见[四类示例](examples/README.md)和[输入要求](INPUTS.md)。
 
-## 2. 四大核心推理模式
-
-每次推理请指定新的空输出目录。没有真实历史帧时，micro_lag 构造微滞后历史，raw_zero 将历史槽位标为无效。
-
-安装后可直接使用命令行工具 `lq-molecule-predict`（或 `python run_online.py`）：
+## 推理示例
 
 ### （1）蛋白 / 蛋白-配体 + 在线力场引导与回退修复
 
 在结合柔红霉素的 LmrR（3F8F）中，从 45–68 ns 到 215–238 ns 窗口，口袋宽度的中位数在 LQ-Molecule 轨迹中增加 **9.7 Å**，在参考 MD 中增加 **12.8 Å**。下方显式指定文件的短程示例按 1 ns 间隔生成 40 个未来帧。[图 3d 的轨迹与结构对照](assets/3f8f.png)
 
 ```bash
-# 标准任务目录模式
-lq-molecule-predict --task-root /path/to/task_root --case <CASE_ID> --gpu 0 --workers 8
-
-# 单体系显式文件路径模式
 lq-molecule-predict \
   --input-pt /path/to/input.pt \
-  --bundle /path/to/chemistry/<CASE_ID> \
-  --parameters /path/to/parameters/<CASE_ID>.npz \
+  --bundle /path/to/chemistry/system \
+  --parameters /path/to/parameters/system.npz \
   --repair-mapping /path/to/repair_mapping.npz \
   --future-frames 40 \
   --dt-ns 1.0 \
@@ -99,18 +92,14 @@ lq-molecule-predict \
   --out-dir outputs/guided_run
 ```
 
-### （2）RNA 全原子动力学推理（自动识别核苷酸并启用 RNA 采样调度）
+### （2）RNA 全原子动力学推理
 
-在 RNADynBench 的 30 个 RNA 上，LQ-Molecule 和 BioEmu2 propagation 的 C1′ RMSF 平均绝对误差分别为 **1.25 Å** 和 **2.97 Å**，参考主成分空间中的平均 Wasserstein 距离（W₂）分别为 **3.70 Å** 和 **5.09 Å**。单个案例 1Y26 A 链的多滞后 MSD 误差分别为 **0.108** 和 **0.860**。论文的 RNA 时间评测采用 1 ns 间隔，下方短程示例采用 0.5 ns。[图 2f 的 30 个 RNA 结果](assets/rna.png)
+在 RNADynBench 的 30 个 RNA 上，LQ-Molecule 和 BioEmu2 propagation 的 C1′ RMSF 平均绝对误差分别为 **1.25 Å** 和 **2.97 Å**，参考主成分空间中的平均 Wasserstein 距离（W₂）分别为 **3.70 Å** 和 **5.09 Å**。单个案例 1Y26 A 链的多滞后 MSD 误差分别为 **0.108** 和 **0.860**。论文的 RNA 时间评测采用 1 ns 间隔，下方合成示例采用 0.5 ns。请先按[快速开始](#快速开始)设置 `MODEL_DIR`。[图 2f 的 30 个 RNA 结果](assets/rna.png)
 
 ```bash
-lq-molecule-predict \
-  --rna-case-dir /path/to/rna_case_dir \
-  --anchor-frame 0 \
-  --future-frames 40 \
-  --dt-ns 0.5 \
-  --gpu 0 \
-  --out-dir outputs/rna_run
+python examples/prepare_rna.py examples/rna.cif --model-dir "$MODEL_DIR" --out rna.pt
+lq-molecule-predict --neural-only --model-dir "$MODEL_DIR" --input-pt rna.pt \
+  --out-dir outputs/rna --future-frames 1 --dt-ns 0.5
 ```
 
 ### （3）逆向时间倒推（Backward Retrodiction）
@@ -144,7 +133,7 @@ lq-molecule-predict \
 
 ---
 
-## 3. 轨迹有效帧与连续动力学分段校验
+## 轨迹有效帧与连续动力学分段校验
 
 ```bash
 lq-molecule-predict --score-only outputs/guided_run/trajectory_guided.npz
@@ -162,13 +151,13 @@ for seg in traj["dynamics_segments"]:                         # 动力学自相�
 
 ---
 
-## 4. 许可证说明
+## 许可证说明
 
 本仓库的推理代码采用[学术研究许可证](LICENSE)。[Hugging Face 上的模型权重](https://huggingface.co/LingQiongAILab/LQ-Molecule)采用 [CC BY-NC-SA 4.0](https://huggingface.co/LingQiongAILab/LQ-Molecule/blob/main/LICENSE)。第三方组件沿用各自上游许可，详见 [NOTICE](NOTICE)。
 
 ---
 
-## 5. 引用（Citation）
+## 引用（Citation）
 
 ```bibtex
 @misc{wang2026lqmolecule,

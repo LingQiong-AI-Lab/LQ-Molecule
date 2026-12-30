@@ -15,15 +15,17 @@ dependencies = [
     "scipy>=1.12.0",
     "torch>=2.4.0",
     "einops>=0.7.0",
+    "fair-esm>=2.0.0",
     "opt-einsum>=3.3.0",
     "ml-collections>=0.1.1",
-    "biotite>=0.40.0",
+    "biotite>=1.0,<2",
     "rdkit",
     "tqdm",
 ]
 
 [project.optional-dependencies]
 hub = ["huggingface-hub>=0.23.0", "safetensors>=0.4.2"]
+examples = ["openmm>=8.1,<9", "biopython>=1.83"]
 physics = ["numba"]
 
 [project.scripts]
